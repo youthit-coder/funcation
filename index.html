@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Mini Calculator</title>
+</head>
+<body>
+  <h2>Mini Calculator</h2>
+
+  <p>Enter first number: <input type="number" id="num1"></p>
+  <p>Enter second number: <input type="number" id="num2"></p>
+
+  <button onclick="showResult('add')">Add (+)</button>
+  <button onclick="showResult('sub')">Subtract (-)</button>
+  <button onclick="showResult('mul')">Multiply (×)</button>
+  <button onclick="showResult('div')">Divide (÷)</button>
+
+  <h3 id="output">Result: </h3>
+
+  <script>
+    // Normal Function
+    function add(a, b) {
+      return a + b;
+    }
+
+    // Anonymous Function
+    let sub = function(a, b) {
+      return a - b;
+    };
+
+    // Arrow Function
+    let mul = (a, b) => a * b;
+
+    // Function Expression (Divide)
+    const div = function(a, b) {
+      return b !== 0 ? a / b : "Can't divide by zero!";
+    };
+
+    // Main Function to show result
+    function showResult(operation) {
+      let n1 = parseFloat(document.getElementById("num1").value);
+      let n2 = parseFloat(document.getElementById("num2").value);
+      let result;
+
+      if (operation === 'add') result = add(n1, n2);
+      else if (operation === 'sub') result = sub(n1, n2);
+      else if (operation === 'mul') result = mul(n1, n2);
+      else if (operation === 'div') result = div(n1, n2);
+
+      document.getElementById("output").innerText = "Result: " + result;
+    }
+  </script>
+</body>
+</html>
